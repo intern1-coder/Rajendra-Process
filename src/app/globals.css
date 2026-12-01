@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. PROVISIONAL dark palette and fonts (approved for the dummy site).
+  Replace the values here when the client's brand colour codes arrive.
+  Components use these token names, never raw hex values.
+*/
+@theme {
+  --color-ink: #0c0f12;        /* page background */
+  --color-panel: #151a20;      /* cards and bands */
+  --color-raised: #1d242d;     /* hover and inputs */
+  --color-line: #2a323c;       /* borders */
+  --color-paper: #f3efe6;      /* primary text */
+  --color-muted: #9ba3ad;      /* secondary text */
+  --color-accent: #e8b84a;     /* primary action, label gold */
+  --color-accent-ink: #1a1408; /* text on accent */
+  --color-signal: #6fd3b0;     /* secondary highlight */
+  --color-danger: #ff8a7a;     /* form errors */
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

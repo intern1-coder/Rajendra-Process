@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sample-1",
+    "questions": [
+      "what do you sell",
+      "what products do you offer",
+      "which labels do you make"
+    ],
+    "answer": "We supply paper labels, film labels, speciality labels and direct thermal barcode labels, along with papers, boards and print media.",
+    "category": "products"
+  },
+  {
+    "id": "sample-2",
+    "questions": [
+      "where is your office",
+      "what is your address",
+      "where are you located"
+    ],
+    "answer": "Our head office is at 211, Champa Vatika, 1st Floor, Akkipete Main Road, Bengaluru, Karnataka 560053.",
+    "category": "contact"
+  },
+  {
+    "id": "sample-3",
+    "questions": [
+      "can i get samples",
+      "do you provide samples",
+      "send me samples"
+    ],
+    "answer": "Yes, you can request samples through the contact form. Our team will get back to you.",
+    "category": "samples"
+  }
+]
