@@ -1,35 +1,44 @@
 # Rajendra Process website
 
-Marketing website for Rajendra Process (self-adhesive labels and speciality stickers), built with Next.js (App Router), TypeScript and Tailwind CSS.
+Marketing website for Rajendra Process (self-adhesive labels and speciality stickers), built with Vite, React, TypeScript and Tailwind CSS v4 (`frontend/`) and Node.js, Express, TypeScript and PostgreSQL/Prisma (`backend/`).
 
 ## Status (2026-12-01)
 
-- Backend: enquiry API and chatbot retrieval API.
-- Frontend: first version of the pages and the chat widget. Much of the content is still marked TODO.
+- Backend (`backend/`): Express API (`/api/health`, `/api/enquiry`, `/api/chat`), Prisma schema + initial migration + seed script.
+- Frontend (`frontend/`): Vite + React Router pages, `EnquiryForm`, `Chatbot`, `robots.txt`, `sitemap.xml`. Much of the content is still marked TODO.
 - Not production-ready. See [deployment and hardening](docs/operations/deployment-and-hardening.md).
-- Current phase: documentation. New requirements are awaited before more building.
 
 ## Getting started
 
 ```bash
-npm install
-npm run dev          # http://localhost:3000
-npm test             # unit tests
-npm run build        # production build
-npm run start        # serve the build
+# Backend
+npm --prefix backend install
+npm --prefix backend run prisma:generate
+npm --prefix backend run dev          # http://localhost:4000
+
+# Frontend
+npm --prefix frontend install
+npm --prefix frontend run dev         # http://localhost:5173
 ```
 
 ## Project layout
 
 ```
-src/
-  app/          pages, layout, globals.css, api/chat, api/enquiry
-  components/   header, footer, chat widget, enquiry form, text page, UI components
-  data/         catalogue, applications, blog, FAQs, chatbot Q&A
-  lib/          site config, enquiry schema and store, chatbot retrieval, rate limiter
-tests/          vitest unit tests
-docs/           project documentation
-.claude/skills/ task guides for Claude Code
+frontend/
+  src/
+    pages/        HomePage, AboutPage, ProductsPage, CategoryPage, ContactPage, legal pages, NotFoundPage
+    components/   SiteHeader, SiteFooter, Chatbot, EnquiryForm, LegalDraft, PageMeta, Ui
+    data/         catalogue.ts
+    lib/          siteConfig.ts
+backend/
+  prisma/         schema.prisma, migrations/, seed.ts
+  data/           catalogue.json, qa-dataset.json
+  src/
+    routes/       health.ts, enquiry.ts, chat.ts
+    lib/          prisma.ts, rateLimit.ts, siteConfig.ts, chatbot/, enquiry/
+    __tests__/    unit and API tests
+docs/             architecture/, operations/, product/, REFERENCE_FILE_STRUCTURE.md
+.claude/skills/   task guides for Claude Code
 ```
 
 ## Documentation

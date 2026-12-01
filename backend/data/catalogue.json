@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "paper-labels",
+    "name": "Paper Labels",
+    "description": "Everyday labels in various finishes and adhesive strengths.",
+    "products": []
+  },
+  {
+    "slug": "film-labels",
+    "name": "Film Labels",
+    "description": "Tear-resistant, water-resistant labels for premium packaging.",
+    "products": []
+  },
+  {
+    "slug": "speciality-labels",
+    "name": "Speciality Labels",
+    "description": "Kraft, hologram, gold, silver and other branding finishes.",
+    "products": [
+      {
+        "slug": "kraft-labels",
+        "name": "Kraft Labels",
+        "summary": "TODO: product summary not yet provided by the client.",
+        "published": true
+      },
+      {
+        "slug": "hologram-labels",
+        "name": "Hologram Labels",
+        "summary": "TODO: product summary not yet provided by the client.",
+        "published": true
+      },
+      {
+        "slug": "gold-labels",
+        "name": "Gold Labels",
+        "summary": "TODO: product summary not yet provided by the client.",
+        "published": true
+      },
+      {
+        "slug": "silver-labels",
+        "name": "Silver Labels",
+        "summary": "TODO: product summary not yet provided by the client.",
+        "published": true
+      }
+    ]
+  },
+  {
+    "slug": "direct-thermal-barcode-labels",
+    "name": "Direct Thermal Barcode Labels",
+    "description": "Ribbon-free, high-contrast labels for shipping, logistics and retail.",
+    "products": []
+  },
+  {
+    "slug": "papers-boards-print-media",
+    "name": "Papers, Boards & Print Media",
+    "description": "TODO: description not yet provided by the client.",
+    "products": []
+  }
+]

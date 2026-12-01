@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Enquiry {
+  id              String   @id @default(uuid())
+  fullName        String   @map("full_name")
+  companyName     String   @default("") @map("company_name")
+  phone           String
+  email           String
+  projectLocation String   @default("") @map("project_location")
+  enquiryType     String   @map("enquiry_type")
+  message         String   @default("")
+  ip              String?
+  receivedAt      DateTime @default(now()) @map("received_at")
+
+  @@map("enquiries")
+}
+
+model QaEntry {
+  id        String   @id
+  questions String[]
+  answer    String
+  category  String?
+
+  @@map("qa_entries")
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  slug        String    @unique
+  name        String
+  description String
+  sortOrder   Int       @default(0) @map("sort_order")
+  products    Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id         String   @id @default(uuid())
+  slug       String
+  name       String
+  summary    String
+  published  Boolean  @default(true)
+  categoryId String   @map("category_id")
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, slug])
+  @@map("products")
+}

@@ -1,43 +1,48 @@
 # Architecture
 
-One Next.js 16 application serves the pages and two API route handlers. There is no database, authentication, CMS, analytics or email sending.
-
-**Current state (2026-12-01): the build fails** because two front ends are mixed. See `content-and-todos.md`.
+The project is split into two packages: a Vite + React + TypeScript + Tailwind CSS v4 frontend (`frontend/`) and a Node.js + Express + TypeScript + Prisma + PostgreSQL backend (`backend/`).
 
 ## Routes
 
-Paths are under `src/app/`. "Broken" means the page, or a component it uses, imports a missing export.
+Frontend routes are defined in `frontend/src/App.tsx`:
 
-| Route | Source | Data | Front end |
-|---|---|---|---|
-| `/` | `page.tsx` | catalogue, site config | new |
-| `/about-us` | `about-us/page.tsx` | site config, inline lists | new |
-| `/products` | `products/page.tsx` | `data/catalogue.ts` | new |
-| `/products/[category]` | 5 categories | `data/catalogue.ts` | new |
-| `/contact` | enquiry form | site config | new |
-| `/terms-and-conditions`, `/privacy-policy`, `/accessibility-statement` | `LegalDraft` | inline | new |
-| not found | `not-found.tsx` | none | new |
-| `/products/[category]/[product]` | 4 products under `speciality-labels` | `data/catalogue.ts` | older, broken |
-| `/about` | `about/page.tsx` | site config | older, broken |
-| `/applications`, `/applications/[slug]` | 4 applications | `data/applications.ts` | older, broken |
-| `/blog`, `/blog/[slug]` | 1 placeholder post | `data/blog.ts` | older, broken |
-| `/sustainability`, `/terms`, `/privacy`, `/accessibility` | `TextPage` | inline | older, broken |
-| `POST /api/enquiry` | `api/enquiry/route.ts` | writes the enquiry store | unchanged |
-| `POST /api/chat` | `api/chat/route.ts` | `data/qa-dataset.json` | unchanged |
+| Route | Component | Data |
+|---|---|---|
+| `/` | `HomePage` | `frontend/src/data/catalogue.ts`, `siteConfig` |
+| `/about-us` | `AboutPage` | `siteConfig`, inline lists |
+| `/products` | `ProductsPage` | `frontend/src/data/catalogue.ts` |
+| `/products/:category` | `CategoryPage` (5 categories; unknown slug renders `NotFoundPage` with HTTP 404) | `frontend/src/data/catalogue.ts` |
+| `/contact` | `ContactPage` (`EnquiryForm`) | `siteConfig` |
+| `/terms-and-conditions`, `/privacy-policy`, `/accessibility-statement` | `LegalDraft` | inline |
+| `*` (not found) | `NotFoundPage` | HTTP 404 |
 
-`data/faqs.ts` is not used by the new pages. There is no `sitemap.ts` or `robots.ts`.
+Backend API routes under `backend/src/routes/`:
+
+| Endpoint | Handler | Storage |
+|---|---|---|
+| `GET /api/health` | `health.ts` | none |
+| `POST /api/enquiry` | `enquiry.ts` | PostgreSQL `enquiries` via Prisma |
+| `POST /api/chat` | `chat.ts` | PostgreSQL `qa_entries` (JSON fallback) |
+
+`frontend/public/sitemap.xml` and `frontend/public/robots.txt` are included for search engines.
 
 ## Redirects
 
-`next.config.ts` defines permanent redirects for old Wix paths. The mapping is unverified against the live site.
+Both `backend/src/app.ts` and `frontend/vite.config.ts` define permanent (`308`) redirects for old Wix paths. The mapping is unverified against the live site.
 
-| From | To | Dev server result |
+| From | To | Status |
 |---|---|---|
 | `/blank` | `/products/speciality-labels` | 308 |
 | `/blank-1` | `/products/paper-labels` | 308 |
-| `/blank-1-1` | `/products/film-labels` | not tested |
-| `/blank-2` | `/products/direct-thermal-barcode-labels` | not tested |
-| `/blank-3` | `/products/papers-boards-print-media` | not tested |
+| `/blank-1-1` | `/products/film-labels` | 308 |
+| `/blank-2` | `/products/direct-thermal-barcode-labels` | 308 |
+| `/blank-3` | `/products/papers-boards-print-media` | 308 |
+
+## Status codes (2026-12-01, Vite + Express dev servers)
+
+- All 12 valid routes (`/`, `/about-us`, `/products`, the 5 `/products/:category` routes, `/contact`, and the 3 legal pages) return `200`.
+- `/products/nope` and `/nope` now return a real HTTP `404` status code (fixed).
+- All 5 `/blank*` redirects return `308`.
 
 ## Layout and assets
 

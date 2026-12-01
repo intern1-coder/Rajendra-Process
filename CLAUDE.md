@@ -10,19 +10,23 @@ Marketing website for Rajendra Process, a self-adhesive label and sticker suppli
 
 ## Stack
 
-Next.js 16.4.6 (App Router, `cacheComponents`, `partialPrefetching`), React 19.3.0, TypeScript 5 (strict), Tailwind CSS 4 (via `@tailwindcss/turbopack`, theme in `src/app/globals.css`), zod 4, vitest 3.
+- **Frontend (`frontend/`)**: Vite 6, React 19, TypeScript 5 (strict), Tailwind CSS v4 (`@tailwindcss/vite`, theme in `frontend/src/index.css`), React Router 7, Vitest 3.
+- **Backend (`backend/`)**: Node.js, Express 5, TypeScript 5 (strict), Zod 4, Prisma 6 + PostgreSQL, Vitest 3 + Supertest.
 
 ## Commands (Windows, PowerShell)
 
 | Command | Purpose |
 |---|---|
-| `npm install` | Install packages |
-| `npm run dev` | Dev server on http://localhost:3000 |
-| `npm test` | Unit tests in `tests/` (12 on 2026-12-01) |
-| `npx tsc --noEmit` | Type check |
-| `npm run lint` | ESLint |
-| `npm run build` | Production build |
-| `npm run start` | Serve the production build |
+| `npm --prefix frontend run dev` | Frontend dev server on http://localhost:5173 |
+| `npm --prefix frontend run typecheck` | Frontend TypeScript check |
+| `npm --prefix frontend run lint` | Frontend ESLint |
+| `npm --prefix frontend test` | Frontend Vitest tests |
+| `npm --prefix frontend run build` | Frontend production build (`frontend/dist/`) |
+| `npm --prefix backend run dev` | Backend dev server on http://localhost:4000 |
+| `npm --prefix backend run typecheck` | Backend TypeScript check |
+| `npm --prefix backend run lint` | Backend ESLint |
+| `npm --prefix backend test` | Backend unit & API tests |
+| `npm --prefix backend run build` | Backend TypeScript build (`backend/dist/`) |
 
 Run type check, lint, tests and build before reporting code work as done.
 

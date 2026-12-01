@@ -17,8 +17,8 @@ Last updated 2026-12-01, after a review of the new front end. To find markers in
 
 | Issue | Notes |
 |---|---|
-| `/products/nope` returns 200 | As reported by the user. Not reproduced in this review: the dev server returned 404, and so did the earlier production build. It cannot be rechecked on a production server until the build passes. Other nested unknown slugs returned 200 in the earlier build (see `architecture.md`). |
-| Form untested end to end | No valid submission has been made through the form UI. |
+| `/products/nope` returns 200 | **Fixed (2026-12-01):** `/products/nope` and unknown routes now return a real HTTP `404` status code in both `frontend/vite.config.ts` (dev) and `backend/src/app.ts` (production). |
+| Form untested end to end | Valid submission requires `DATABASE_URL` in `backend/.env` for local PostgreSQL. Invalid (422) and honeypot (201) submissions were verified against the dev servers. |
 | No visual review | No page has been checked visually, on desktop or mobile. |
 
 ## Review findings
